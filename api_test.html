@@ -1,0 +1,98 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>API Test Tool</title>
+</head>
+<body>
+  <h1>Test Task 5 APIs</h1>
+
+  <!-- Add Post -->
+  <h2>Add Post</h2>
+  <form id="addForm">
+    <input type="text" id="title" placeholder="Title" required><br><br>
+    <textarea id="content" placeholder="Content" required></textarea><br><br>
+    <button type="submit">Add Post</button>
+  </form>
+  <pre id="addResult"></pre>
+
+  <hr>
+
+  <!-- Update Post -->
+  <h2>Update Post</h2>
+  <form id="updateForm">
+    <input type="number" id="updateId" placeholder="ID" required><br><br>
+    <input type="text" id="updateTitle" placeholder="Title" required><br><br>
+    <textarea id="updateContent" placeholder="Content" required></textarea><br><br>
+    <button type="submit">Update Post</button>
+  </form>
+  <pre id="updateResult"></pre>
+
+  <hr>
+
+  <!-- Delete Post -->
+  <h2>Delete Post</h2>
+  <form id="deleteForm">
+    <input type="number" id="deleteId" placeholder="ID" required><br><br>
+    <button type="submit">Delete Post</button>
+  </form>
+  <pre id="deleteResult"></pre>
+
+  <hr>
+
+  <!-- Get Posts -->
+  <h2>Get Posts</h2>
+  <button id="getPostsBtn">Get All Posts</button>
+  <pre id="getResult"></pre>
+
+  <script>
+    // Add Post
+    document.getElementById("addForm").onsubmit = async (e) => {
+      e.preventDefault();
+      let res = await fetch("add_post.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          title: document.getElementById("title").value,
+          content: document.getElementById("content").value
+        })
+      });
+      document.getElementById("addResult").textContent = await res.text();
+    };
+
+    // Update Post
+    document.getElementById("updateForm").onsubmit = async (e) => {
+      e.preventDefault();
+      let res = await fetch("update_post.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          id: document.getElementById("updateId").value,
+          title: document.getElementById("updateTitle").value,
+          content: document.getElementById("updateContent").value
+        })
+      });
+      document.getElementById("updateResult").textContent = await res.text();
+    };
+
+    // Delete Post
+    document.getElementById("deleteForm").onsubmit = async (e) => {
+      e.preventDefault();
+      let res = await fetch("delete_post.php", {
+        method: "POST",
+        headers: {"Content-Type": "application/json"},
+        body: JSON.stringify({
+          id: document.getElementById("deleteId").value
+        })
+      });
+      document.getElementById("deleteResult").textContent = await res.text();
+    };
+
+    // Get Posts
+    document.getElementById("getPostsBtn").onclick = async () => {
+      let res = await fetch("get_posts.php");
+      document.getElementById("getResult").textContent = await res.text();
+    };
+  </script>
+</body>
+</html>
